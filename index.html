@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0d12">
+    <meta name="description" content="EduSafe Forum: una experiencia de aprendizaje, contenido y comunidad en un solo lugar.">
+    <title>EduSafe Forum — Aprende y comparte</title>
+    <link rel="icon" type="image/png" href="/static/favicon.ico">
+    <link rel="manifest" href="/static/manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-accent="violet" data-density="comfortable">
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+
+    <div class="app-shell" id="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none"><path d="M8 8.5A3.5 3.5 0 0 1 11.5 5H25v18.5a3.5 3.5 0 0 1-3.5 3.5H8V8.5Z" fill="currentColor" opacity=".24"/><path d="M8 8.5A3.5 3.5 0 0 1 11.5 5H25v18.5a3.5 3.5 0 0 1-3.5 3.5H8V8.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 8.5h9A3.5 3.5 0 0 1 20.5 12v15M12 12h4m-4 4h4m-4 4h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </div>
+                <div class="brand-copy">
+                    <strong>EduSafe</strong>
+                    <span>Forum</span>
+                </div>
+                <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="Cerrar menú">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+
+            <nav class="side-nav">
+                <p class="nav-label">Espacio</p>
+                <button class="nav-item active" type="button" data-view="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                    <span>Inicio</span>
+                </button>
+                <button class="nav-item" type="button" data-view="library">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" stroke="currentColor" stroke-width="1.7"/></svg>
+                    <span>Biblioteca</span>
+                </button>
+                <button class="nav-item" type="button" data-view="watchparty">
+                    <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg>
+                    <span>Watch Party</span>
+                    <span class="nav-pill" id="nav-watchparty-count">0</span>
+                </button>
+                <button class="nav-item" type="button" data-view="chat">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M20 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                    <span>Mensajes</span>
+                    <span class="nav-badge hidden" id="nav-chat-badge">0</span>
+                </button>
+
+                <p class="nav-label nav-label-spaced">Preferencias</p>
+                <button class="nav-item" type="button" data-view="settings">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.95 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.58 15 1.7 1.7 0 0 0 3 14H3v-4h.08A1.7 1.7 0 0 0 4.6 8.95a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.58 1.7 1.7 0 0 0 10 3h4v.08A1.7 1.7 0 0 0 15.05 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.42 9 1.7 1.7 0 0 0 21 10h.08v4H21a1.7 1.7 0 0 0-1.6 1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                    <span>Ajustes</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-card">
+                <div class="sidebar-card-icon">✦</div>
+                <strong>Sesión compartida</strong>
+                <p>Crea una sala y conversa mientras aprendes.</p>
+                <button type="button" class="sidebar-card-action" data-view="watchparty">Explorar salas <span>→</span></button>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="avatar avatar-small" id="sidebar-user-avatar">?</div>
+                <div class="sidebar-profile-copy">
+                    <strong id="sidebar-user-name">Cargando…</strong>
+                    <span>Sesión activa</span>
+                </div>
+                <a href="/logout" class="icon-button" title="Cerrar sesión" aria-label="Cerrar sesión">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M10 5H5v14h5M14 8l4 4-4 4m4-4H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+        </aside>
+
+        <div class="app-frame">
+            <header class="topbar">
+                <div class="topbar-leading">
+                    <button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="Abrir menú">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </button>
+                    <div class="page-context">
+                        <span id="page-kicker">Tu espacio</span>
+                        <strong id="page-title">Inicio</strong>
+                    </div>
+                </div>
+
+                <label class="global-search" for="global-search">
+                    <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    <input id="global-search" type="search" placeholder="Buscar en la biblioteca…" autocomplete="off">
+                    <kbd>⌘ K</kbd>
+                </label>
+
+                <div class="topbar-actions">
+                    <button class="icon-button" id="open-chat-button" type="button" aria-label="Abrir mensajes" title="Mensajes">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M20 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                        <span class="icon-badge hidden" id="top-chat-badge">0</span>
+                    </button>
+                    <button class="icon-button" id="open-settings-button" type="button" aria-label="Abrir ajustes" title="Ajustes">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.95 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.58 15 1.7 1.7 0 0 0 3 14H3v-4h.08A1.7 1.7 0 0 0 4.6 8.95a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.58 1.7 1.7 0 0 0 10 3h4v.08A1.7 1.7 0 0 0 15.05 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.42 9 1.7 1.7 0 0 0 21 10h.08v4H21a1.7 1.7 0 0 0-1.6 1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="avatar" id="user-avatar" title="Usuario">?</div>
+                </div>
+            </header>
+
+            <main class="app-main">
+                <section class="view-section active" id="dashboard-view" data-view-panel="dashboard">
+                    <div class="dashboard-hero">
+                        <div class="hero-copy">
+                            <span class="eyebrow"><span class="live-dot"></span> Espacio EduSafe</span>
+                            <h1>Aprende a tu ritmo.<br><em>Comparte lo que descubres.</em></h1>
+                            <p>Una comunidad para explorar contenido, organizar sesiones y conversar sin interrupciones.</p>
+                            <div class="hero-actions">
+                                <button class="button button-primary" type="button" data-view="library">Explorar biblioteca <span>→</span></button>
+                                <button class="button button-secondary" type="button" data-view="watchparty"><span class="button-icon">▶</span> Crear Watch Party</button>
+                            </div>
+                        </div>
+                        <div class="hero-visual" aria-hidden="true">
+                            <div class="hero-orbit orbit-one"></div>
+                            <div class="hero-orbit orbit-two"></div>
+                            <div class="hero-card hero-card-main">
+                                <span class="hero-card-label">En este momento</span>
+                                <strong id="hero-room-title">Una sala para compartir</strong>
+                                <div class="hero-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                                <span id="hero-room-meta">Sin sesiones activas</span>
+                            </div>
+                            <div class="hero-floating hero-floating-one">💬</div>
+                            <div class="hero-floating hero-floating-two">✦</div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <span class="stat-icon stat-icon-violet">▦</span>
+                            <div><strong id="stat-departments">—</strong><span>Departamentos</span></div>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-icon stat-icon-cyan">▤</span>
+                            <div><strong id="stat-materials">—</strong><span>Materiales</span></div>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-icon stat-icon-amber">▶</span>
+                            <div><strong id="stat-rooms">0</strong><span>Salas activas</span></div>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-icon stat-icon-green">◌</span>
+                            <div><strong id="stat-community">0</strong><span>Conversaciones</span></div>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-columns">
+                        <section class="surface-card recent-section">
+                            <div class="section-heading">
+                                <div><span class="section-kicker">Biblioteca</span><h2>Continúa explorando</h2></div>
+                                <button class="text-button" type="button" data-view="library">Ver todo →</button>
+                            </div>
+                            <div class="recent-grid" id="dashboard-recent"></div>
+                        </section>
+
+                        <section class="surface-card watchparty-summary">
+                            <div class="section-heading">
+                                <div><span class="section-kicker">En directo</span><h2>Watch Party</h2></div>
+                                <span class="live-label" id="dashboard-live-label">Sin salas</span>
+                            </div>
+                            <div id="dashboard-rooms" class="mini-room-list"></div>
+                            <button class="button button-secondary button-block" type="button" data-view="watchparty">Abrir centro de Watch Party</button>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="view-section" id="library-view" data-view-panel="library">
+                    <div class="view-heading">
+                        <div>
+                            <span class="section-kicker">Contenido académico</span>
+                            <h2 id="view-title">Departamentos Académicos</h2>
+                            <p id="library-subtitle">Elige un área y continúa donde lo dejaste.</p>
+                        </div>
+                        <button id="btn-back" class="hidden" type="button" onclick="goBackNavigation()">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="m10 19-7-7m0 0 7-7m-7 7h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Volver
+                        </button>
+                    </div>
+
+                    <div class="library-callout" id="library-watchparty-callout">
+                        <div class="callout-icon">▶</div>
+                        <div><strong>¿Viendo algo interesante?</strong><span>Abre una Watch Party y compártelo en tiempo real.</span></div>
+                        <button class="button button-secondary" type="button" data-view="watchparty">Explorar salas</button>
+                    </div>
+
+                    <div id="content-grid" class="material-grid">
+                        <div class="loading-state">
+                            <span class="spinner"></span>
+                            <span>Cargando el catálogo…</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="view-section" id="watchparty-view" data-view-panel="watchparty">
+                    <div class="watchparty-hero">
+                        <div>
+                            <span class="eyebrow"><span class="live-dot"></span>Sesiones en directo</span>
+                            <h1>Watch Party, sin<br><em>distracciones.</em></h1>
+                            <p>Reproduce, conversa y reacciona. Todo el grupo ve exactamente el mismo contenido al mismo tiempo.</p>
+                        </div>
+                        <div class="watchparty-hero-actions">
+                            <button class="button button-primary" id="wp-create-main" type="button" onclick="wpCrearSalaDesdeLobby()"><span>＋</span> Crear sala</button>
+                            <label class="join-code-control">
+                                <span>Código</span>
+                                <input id="wp-lobby-code-input" type="text" placeholder="ABC123" maxlength="6" autocomplete="off" spellcheck="false">
+                                <button type="button" onclick="wpUnirseDesdeLobby()">Unirse</button>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="wp-lobby-banner" class="wp-lobby-panel">
+                        <div class="section-heading">
+                            <div><span class="section-kicker">Comunidad</span><h2>Salas disponibles</h2></div>
+                            <span id="wp-lobby-count" class="live-label">Comprobando salas…</span>
+                        </div>
+                        <div id="wp-active-rooms-list" class="room-grid"></div>
+                    </div>
+
+                    <div class="watchparty-features">
+                        <article><span>01</span><h3>Reproducción sincronizada</h3><p>Controles, saltos y posición se mantienen alineados entre participantes.</p></article>
+                        <article><span>02</span><h3>Conversación contextual</h3><p>Chat, reacciones y presencia en un panel diseñado para no tapar el contenido.</p></article>
+                        <article><span>03</span><h3>Control sin fricción</h3><p>El anfitrión puede guiar la sesión o permitir que todo el grupo participe.</p></article>
+                    </div>
+
+                    <div id="wp-waiting-room" class="hidden waiting-room-card">
+                        <div class="waiting-room-header">
+                            <div><span class="section-kicker">Sala de espera</span><h3>Código <strong id="wp-wait-code">—</strong></h3></div>
+                            <button type="button" class="text-button danger" onclick="wpSalirSala()">Salir de la sala</button>
+                        </div>
+                        <p id="wp-waiting-subtitle">Esperando a que el creador elija contenido…</p>
+                        <div class="waiting-meta">Anfitrión: <strong id="wp-wait-host">—</strong><span>·</span>Conectados: <strong id="wp-wait-participants">—</strong></div>
+                        <div id="wp-wait-chat-messages" class="chat-messages waiting-chat-messages"></div>
+                        <div class="chat-compose">
+                            <input id="wp-wait-chat-input" type="text" placeholder="Escribe a la sala…" maxlength="500" onkeydown="if(event.key==='Enter'){event.preventDefault();wpEnviarChatEspera();}">
+                            <button type="button" onclick="wpEnviarChatEspera()" aria-label="Enviar mensaje">↑</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="view-section" id="chat-view" data-view-panel="chat">
+                    <div class="view-heading">
+                        <div><span class="section-kicker">Comunidad</span><h2>Sala común</h2><p>Conversaciones entre participantes de EduSafe.</p></div>
+                        <span class="live-label" id="chat-connection-status">Conectando…</span>
+                    </div>
+                    <div class="community-chat-layout">
+                        <section class="surface-card community-chat-card">
+                            <div class="chat-card-header">
+                                <div class="avatar avatar-small">#</div>
+                                <div><strong>Sala común</strong><span id="chat-online-label">Conversación de la comunidad</span></div>
+                            </div>
+                            <div id="community-chat-messages" class="chat-messages"></div>
+                            <div class="chat-compose">
+                                <input id="community-chat-input" type="text" placeholder="Escribe un mensaje o @ia para preguntar…" maxlength="500"
+                                       onkeydown="if(event.key==='Enter'){event.preventDefault();enviarChatComunidad();}">
+                                <button type="button" id="community-chat-send" aria-label="Enviar mensaje" onclick="enviarChatComunidad()">↑</button>
+                            </div>
+                        </section>
+                        <aside class="surface-card chat-info-card">
+                            <span class="section-kicker">Community</span>
+                            <h3>Conversa con criterio</h3>
+                            <p>Comparte dudas, discoveries y recomendaciones. Sé amable y construye una experiencia útil para todos.</p>
+                            <div class="privacy-note"><span>◉</span><div><strong>Privacidad primero</strong><small>Los mensajes se guardan solo durante la sesión del servidor.</small></div></div>
+                        </aside>
+                    </div>
+                </section>
+
+                <section class="view-section" id="settings-view" data-view-panel="settings">
+                    <div class="view-heading">
+                        <div><span class="section-kicker">Personalización</span><h2>Tu experiencia</h2><p>Adapta EduSafe a tu forma de trabajar y comunicar.</p></div>
+                        <button class="button button-secondary" id="reset-settings" type="button">Restablecer</button>
+                    </div>
+
+                    <div class="settings-grid">
+                        <section class="settings-card">
+                            <div class="settings-card-heading"><span class="settings-icon">◐</span><div><h3>Apariencia</h3><p>Elige el ambiente que prefieras.</p></div></div>
+                            <div class="theme-options" role="group" aria-label="Tema">
+                                <button type="button" class="theme-option active" data-theme-choice="dark"><span class="theme-preview theme-preview-dark"><i></i></span><strong>Nocturno</strong><small>Elegante y concentrado</small></button>
+                                <button type="button" class="theme-option" data-theme-choice="light"><span class="theme-preview theme-preview-light"><i></i></span><strong>Claro</strong><small>Nítido y luminoso</small></button>
+                                <button type="button" class="theme-option" data-theme-choice="system"><span class="theme-preview theme-preview-system"><i></i></span><strong>Sistema</strong><small>Se adapta al dispositivo</small></button>
+                            </div>
+                            <div class="setting-row">
+                                <div><strong>Color de acento</strong><small>Personaliza los elementos interactivos.</small></div>
+                                <div class="accent-options">
+                                    <button type="button" class="accent-dot active" data-accent-choice="violet" style="--swatch:#8b5cf6" title="Violeta" aria-label="Violeta"></button>
+                                    <button type="button" class="accent-dot" data-accent-choice="cyan" style="--swatch:#06b6d4" title="Cian" aria-label="Cian"></button>
+                                    <button type="button" class="accent-dot" data-accent-choice="amber" style="--swatch:#f59e0b" title="Ámbar" aria-label="Ámbar"></button>
+                                    <button type="button" class="accent-dot" data-accent-choice="rose" style="--swatch:#f43f5e" title="Rosa" aria-label="Rosa"></button>
+                                </div>
+                            </div>
+                            <div class="setting-row">
+                                <div><strong>Densidad</strong><small>Espacio entre tarjetas y controles.</small></div>
+                                <select id="density-select"><option value="comfortable">Cómoda</option><option value="compact">Compacta</option></select>
+                            </div>
+                        </section>
+
+                        <section class="settings-card">
+                            <div class="settings-card-heading"><span class="settings-icon">⌁</span><div><h3>Notificaciones</h3><p>Decide cómo quieres enterarte.</p></div></div>
+                            <label class="toggle-row">
+                                <div><strong>Sonido de mensajes</strong><small>Una señal suave al recibir un mensaje nuevo.</small></div>
+                                <input id="setting-sound" type="checkbox" checked><span class="toggle-control"></span>
+                            </label>
+                            <label class="toggle-row">
+                                <div><strong>Notificaciones del dispositivo</strong><small>Mensajes y avisos aunque EduSafe esté en segundo plano.</small></div>
+                                <input id="setting-desktop" type="checkbox"><span class="toggle-control"></span>
+                            </label>
+                            <label class="toggle-row">
+                                <div><strong>Movimiento y animaciones</strong><small>Transiciones suaves en la interfaz.</small></div>
+                                <input id="setting-motion" type="checkbox" checked><span class="toggle-control"></span>
+                            </label>
+                            <div class="settings-actions">
+                                <button class="button button-secondary" id="notification-permission-button" type="button">Activar notificaciones</button>
+                                <button class="button button-secondary" id="sound-test-button" type="button">Probar sonido</button>
+                            </div>
+                        </section>
+
+                        <section class="settings-card">
+                            <div class="settings-card-heading"><span class="settings-icon">▶</span><div><h3>Watch Party</h3><p>Ajustes para sesiones compartidas.</p></div></div>
+                            <label class="toggle-row">
+                                <div><strong>Corrección automática de sincronía</strong><small>Corrige pequeñas diferencias de latencia entre participantes.</small></div>
+                                <input id="setting-auto-sync" type="checkbox" checked><span class="toggle-control"></span>
+                            </label>
+                            <label class="toggle-row">
+                                <div><strong>Panel de chat compacto</strong><small>Más espacio para el vídeo durante una sesión.</small></div>
+                                <input id="setting-compact-watchparty" type="checkbox"><span class="toggle-control"></span>
+                            </label>
+                            <label class="toggle-row">
+                                <div><strong>Mostrar estado de reproducción</strong><small>Muestra tu estado de reproducción a los demás.</small></div>
+                                <input id="setting-status" type="checkbox" checked><span class="toggle-control"></span>
+                            </label>
+                            <div class="setting-row">
+                                <div><strong>Permisos de control</strong><small>Decide quién puede pausar o saltar el contenido.</small></div>
+                                <select id="watchparty-control-select">
+                                    <option value="host">Solo el anfitrión</option>
+                                    <option value="participants">Todos los participantes</option>
+                                </select>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="app-footer">
+                <span>EduSafe Forum <b>v3.0</b></span>
+                <span class="footer-links"><a href="/web">Administración</a><a href="/info">Información</a><a href="/logout">Cerrar sesión</a></span>
+            </footer>
+        </div>
+    </div>
+
+    <aside class="chat-drawer" id="chat-drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <div><span class="section-kicker">Comunidad</span><h2>Mensajes</h2></div>
+            <button class="icon-button" id="close-chat-drawer" type="button" aria-label="Cerrar mensajes"><svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
+        <div id="drawer-chat-messages" class="chat-messages"></div>
+        <div class="chat-compose">
+            <input id="drawer-chat-input" type="text" placeholder="Escribe un mensaje…" maxlength="500">
+            <button type="button" id="drawer-chat-send" aria-label="Enviar mensaje">↑</button>
+        </div>
+    </aside>
+
+    <div id="player-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="player-shell">
+            <div class="player-modal-header">
+                <div><span class="section-kicker">Reproductor</span><h3 id="modal-title">Recurso Didáctico</h3></div>
+                <div class="player-header-actions">
+                    <span id="wp-sync-status" class="sync-status hidden"><i></i> Sincronizando</span>
+                    <button type="button" class="player-header-toggle" data-player-action="toggle-chat" aria-pressed="false" title="Ocultar el panel de chat">
+                        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M15 4v16" stroke="currentColor" stroke-width="1.7"/></svg>
+                        <span class="player-toggle-label">Ocultar chat</span>
+                    </button>
+                    <button type="button" class="player-header-toggle" data-player-action="toggle-header" data-player-header-mode="main" aria-pressed="false" title="Ocultar la barra superior">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="m6 15 6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span class="player-toggle-label">Ocultar barra</span>
+                    </button>
+                    <button type="button" class="icon-button modal-close" onclick="closeModal()" aria-label="Cerrar reproductor"><svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+                </div>
+            </div>
+
+            <div class="player-collapsed-tools" aria-label="Controles del reproductor">
+                <button type="button" data-player-action="toggle-header" data-player-header-mode="restore" title="Mostrar la barra superior">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="player-toggle-label">Mostrar barra</span>
+                </button>
+                <button type="button" data-player-action="toggle-chat" title="Mostrar u ocultar el chat">
+                    <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M15 4v16" stroke="currentColor" stroke-width="1.7"/></svg>
+                    <span class="player-toggle-label">Ocultar chat</span>
+                </button>
+                <button type="button" data-player-action="close" title="Cerrar reproductor" aria-label="Cerrar reproductor">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+
+            <div class="player-body">
+                <div class="player-main-column">
+                    <div id="video-container">
+                        <video id="edu-video" crossorigin="anonymous" preload="metadata" playsinline></video>
+                        <canvas id="gpu-canvas" class="hidden"></canvas>
+
+                        <div id="wp-countdown-overlay" class="hidden">
+                            <span class="countdown-kicker">Sincronizando sala</span>
+                            <strong id="wp-countdown-number">5</strong>
+                            <p id="wp-countdown-text">Cargando vídeo en pausa para todos…</p>
+                        </div>
+
+                        <button id="btn-center-play" aria-label="Reproducir">
+                            <svg id="center-play-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+
+                        <div id="custom-controls" class="hidden">
+                            <div class="player-progress-wrap"><input type="range" id="seek-bar" min="0" max="100" step="0.1" value="0"></div>
+                            <div class="player-control-row">
+                                <div class="player-controls-left">
+                                    <button id="btn-play" class="player-button" title="Reproducir / Pausar" aria-label="Reproducir"><svg id="play-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+                                    <button id="btn-back-10" class="player-button skip-button" title="Retroceder 10 segundos" aria-label="Retroceder 10 segundos"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg><span>10</span></button>
+                                    <button id="btn-forward-10" class="player-button skip-button" title="Avanzar 10 segundos" aria-label="Avanzar 10 segundos"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg><span>10</span></button>
+                                    <button id="btn-mute" class="player-button" title="Silenciar" aria-label="Silenciar"><svg id="volume-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
+                                    <input type="range" id="volume-bar" min="0" max="1" step="0.05" value="1" aria-label="Volumen">
+                                    <span id="time-display">00:00 / 00:00</span>
+                                </div>
+                                <div class="player-controls-right">
+                                    <button id="btn-fs" class="player-button" title="Pantalla completa" aria-label="Pantalla completa"><svg id="fullscreen-icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M4 8V4h4M4 4l5 5"/><path d="M20 8V4h-4m4 0-5 5"/><path d="M4 16v4h4m-4 0 5-5"/><path d="M20 16v4h-4m4 0-5-5"/></svg></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="hw-badge"><span id="hw-indicator"></span><span id="hw-text">Direct Play</span></div>
+                    </div>
+
+                    <div id="audio-container" class="hidden">
+                        <div class="audio-art">♫</div>
+                        <audio id="edu-audio" controls></audio>
+                    </div>
+
+                    <div id="track-selectors" class="hidden">
+                        <div class="track-grid">
+                            <label><span>Pista de audio</span><select id="audio-select"><option value="default">Predeterminada</option></select><small>Cambiar la pista recarga el stream sin transcodificar.</small></label>
+                            <label><span>Subtítulos</span><select id="subtitle-select"><option value="none">Desactivados</option></select></label>
+                        </div>
+                        <div id="version-selector" class="hidden"><label for="version-select">Versión del vídeo</label><select id="version-select"></select></div>
+                        <button id="btn-back-to-series" class="hidden" type="button" onclick="volverAEpisodios()">← Volver a episodios</button>
+                        <button id="btn-show-episodes" class="hidden" type="button" onclick="mostrarEpisodiosSerie()">Ver episodios de la serie</button>
+                    </div>
+
+                    <div id="modal-desc" class="resource-description"></div>
+
+                    <div class="modal-footer-actions">
+                        <a id="download-btn" href="#" class="hidden"><span>↓</span> Descargar archivo original</a>
+                        <button type="button" class="button button-secondary" onclick="closeModal()">Cerrar</button>
+                    </div>
+                </div>
+
+                <aside id="wp-player-chat" class="hidden wp-player-panel">
+                    <div class="wp-panel-header">
+                        <div><span class="section-kicker">Watch Party</span><h3>Sala <strong id="wp-chat-room-code">—</strong></h3></div>
+                        <button type="button" class="text-button danger" onclick="wpSalirSala()">Salir</button>
+                    </div>
+                    <div class="wp-presence" id="wp-participant-list"></div>
+                    <div id="wp-chat-messages" class="chat-messages"></div>
+                    <div id="wp-emoji-bar" class="reaction-bar">
+                        <button type="button" onclick="wpEnviarReaccion('❤️', 'Me encanta')" title="Me encanta">❤️</button>
+                        <button type="button" onclick="wpEnviarReaccion('😄', 'Me hace gracia')" title="Me hace gracia">😄</button>
+                        <button type="button" onclick="wpEnviarReaccion('🔥', 'Impresionante')" title="Impresionante">🔥</button>
+                        <button type="button" onclick="wpEnviarReaccion('🤔', 'Tengo una duda')" title="Tengo una duda">🤔</button>
+                        <button type="button" onclick="wpEnviarReaccion('👏', 'Aplauso')" title="Aplauso">👏</button>
+                        <button type="button" onclick="wpEnviarReaccion('👍', 'De acuerdo')" title="De acuerdo">👍</button>
+                        <button type="button" onclick="wpEnviarReaccion('💡', 'Gran idea')" title="Gran idea">💡</button>
+                        <button type="button" onclick="wpEnviarReaccion('🎉', 'Celebrar')" title="Celebrar">🎉</button>
+                        <button type="button" onclick="wpEnviarReaccion('🚀', 'Vamos allá')" title="Vamos allá">🚀</button>
+                        <button type="button" onclick="wpEnviarReaccion('📝', 'Tomo nota')" title="Tomo nota">📝</button>
+                    </div>
+                    <div class="chat-compose">
+                        <input id="wp-chat-input" type="text" placeholder="Escribe un mensaje…" maxlength="500" onkeydown="if(event.key==='Enter'){event.preventDefault();wpEnviarChat();}">
+                        <button type="button" onclick="wpEnviarChat()" aria-label="Enviar mensaje">↑</button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <div id="wp-action-toast" class="hidden" role="status" aria-live="polite"></div>
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+    <script src="/static/js/image-loader.js"></script>
+    <script src="/static/app.js"></script>
+    <script src="/static/js/ui.js"></script>
+</body>
+</html>

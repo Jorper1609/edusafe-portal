@@ -22,7 +22,7 @@ services:
       - ./static/sw.js:/app/static/sw.js
      
     environment:
-      - JELLYFIN_URL=http://192.168.1.157:8096
-      - JELLYFIN_USER_ID=f196bfe1-8398-4cab-bf3d-1b251d8c39c5
+      - JELLYFIN_URL=http://192.168.x.xxx:8096
+      - JELLYFIN_USER_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
       - SESSION_TTL=604800
       - COOKIE_SECURE=false

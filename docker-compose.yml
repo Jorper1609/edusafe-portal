@@ -20,9 +20,3 @@ services:
       - ./static/js/ui.js:/app/static/js/ui.js
       - ./static/manifest.webmanifest:/app/static/manifest.webmanifest
       - ./static/sw.js:/app/static/sw.js
-     
-    environment:
-      - JELLYFIN_URL=http://192.168.x.xxx:8096
-      - JELLYFIN_USER_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-      - SESSION_TTL=604800
-      - COOKIE_SECURE=false

@@ -1,6 +1,6 @@
 /* Service worker mínimo para notificaciones y apertura de la aplicación. */
 const CACHE_NAME = "edusafe-shell-v3";
-const APP_SHELL = ["/", "/static/styles.css", "/static/app.js", "/static/js/ui.js", "/static/js/image-loader.js", "/static/favicon.ico"];
+const APP_SHELL = ["/", "/static/styles.css", "/static/app.js", "/static/favicon.ico"];
 
 self.addEventListener("install", (event) => {
     event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => undefined));
